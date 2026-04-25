@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>LexApp Jurídica</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#0a0a0a,#1f1f1f,#343434);
+min-height:100vh;
+color:#e5e5e5;
+}
+
+header{
+background:#111;
+padding:35px 20px;
+text-align:center;
+border-bottom:2px solid #555;
+}
+
+header h1{
+font-size:42px;
+}
+
+header p{
+margin-top:10px;
+color:#bbb;
+}
+
+.search{
+max-width:650px;
+margin:30px auto;
+padding:0 20px;
+}
+
+.search input{
+width:100%;
+padding:16px;
+border:none;
+border-radius:30px;
+background:#1c1c1c;
+color:white;
+}
+
+/* Cards */
+.container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:25px;
+padding:40px;
+}
+
+.card{
+background:rgba(40,40,40,.85);
+border:1px solid #5f5f5f;
+border-radius:22px;
+padding:30px;
+box-shadow:0 8px 30px rgba(0,0,0,.5);
+}
+
+.icon{
+font-size:50px;
+margin-bottom:15px;
+}
+
+.card h2{
+margin-bottom:12px;
+}
+
+.card p{
+margin-bottom:20px;
+color:#d1d5db;
+}
+
+button{
+background:#d1d5db;
+color:#111;
+border:none;
+padding:12px 20px;
+margin:8px 0;
+border-radius:30px;
+font-weight:600;
+cursor:pointer;
+display:block;
+width:100%;
+transition:.3s;
+}
+
+button:hover{
+background:white;
+}
+
+.submenu{
+display:none;
+margin-top:15px;
+padding-left:10px;
+border-left:2px solid #666;
+}
+
+/* Documento */
+#escrito{
+display:none;
+background:#f5f5f5;
+color:#111827;
+max-width:900px;
+margin:50px auto;
+padding:60px;
+border-radius:20px;
+box-shadow:0 10px 40px rgba(0,0,0,.4);
+border-top:8px solid #444;
+line-height:1.8;
+}
+
+#escrito h2{
+margin-bottom:20px;
+}
+
+.input-web{
+border:none;
+border-bottom:2px dashed #4b5563;
+background:#e5e7eb;
+padding:5px 8px;
+border-radius:6px;
+}
+
+.action{
+margin-top:30px;
+display:flex;
+gap:15px;
+}
+
+.secondary{
+background:#6b7280;
+color:white;
+}
+
+footer{
+text-align:center;
+padding:35px;
+color:#9ca3af;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>⚖ LexApp Jurídica</h1>
+<p>Biblioteca profesional de escritos legales</p>
+</header>
+
+<div class="search">
+<input type="text" placeholder="Buscar demanda, recurso, contrato...">
+</div>
+
+<section class="container">
+
+<!-- DEMANDAS -->
+<div class="card">
+
+<div class="icon">📄</div>
+<h2>Demandas</h2>
+<p>Modelos civiles, familiares y constitucionales.</p>
+
+<button onclick="abrirCategorias()">
+Abrir categorías
+</button>
+
+<div id="categorias" class="submenu">
+
+<button onclick="abrirFamilia()">
+Derecho de Familia
+</button>
+
+<div id="familia" class="submenu">
+
+<button onclick="mostrar()">
+Divorcio por Mutuo Disenso
+</button>
+
+<button>
+Demanda de Alimentos
+</button>
+
+<button>
+Tenencia de Menores
+</button>
+
+</div>
+
+<button>
+Derecho Civil
+</button>
+
+<button>
+Derecho Constitucional
+</button>
+
+</div>
+
+</div>
+
+
+<!-- RECURSOS -->
+<div class="card">
+<div class="icon">⚖</div>
+<h2>Recursos</h2>
+<p>Apelaciones y nulidades.</p>
+<button>Explorar</button>
+</div>
+
+
+<!-- CONTRATOS -->
+<div class="card">
+<div class="icon">🖋</div>
+<h2>Contratos</h2>
+<p>Formatos editables.</p>
+<button>Explorar</button>
+</div>
+
+</section>
+
+
+<!-- ESCRITO -->
+<div id="escrito">
+
+<h2>Solicitud de Divorcio por Mutuo Disenso</h2>
+
+<p>
+SEÑOR JUEZ DE FAMILIA DE
+
+<input class="input-web" placeholder="Ciudad">
+</p>
+
+<p>
+
+<input class="input-web" placeholder="Nombre">
+
+DNI
+
+<input class="input-web" placeholder="Número">
+
+y
+
+<input class="input-web" placeholder="Cónyuge">
+
+solicitamos divorcio por mutuo disenso conforme al
+Art. 333 del Código Civil.
+</p>
+
+<h3>Hechos</h3>
+
+<p>
+Con fecha
+
+<input class="input-web" placeholder="Fecha">
+
+contrajimos matrimonio en
+
+<input class="input-web" placeholder="Municipalidad">
+</p>
+
+<h3>Petitorio</h3>
+
+<p>
+Solicitamos la disolución del vínculo matrimonial.
+</p>
+
+<div class="action">
+<button onclick="copiar()">Copiar escrito</button>
+
+<button class="secondary"
+onclick="window.print()">
+Guardar PDF
+</button>
+</div>
+
+</div>
+
+<footer>
+LexApp © 2026
+</footer>
+
+
+<script>
+
+function abrirCategorias(){
+let x=document.getElementById("categorias");
+
+if(x.style.display=="block"){
+x.style.display="none";
+}else{
+x.style.display="block";
+}
+}
+
+function abrirFamilia(){
+let x=document.getElementById("familia");
+
+if(x.style.display=="block"){
+x.style.display="none";
+}else{
+x.style.display="block";
+}
+}
+
+function mostrar(){
+document.getElementById("escrito").style.display="block";
+
+window.scrollTo({
+top:document.body.scrollHeight,
+behavior:"smooth"
+});
+}
+
+function copiar(){
+navigator.clipboard.writeText(
+"Solicitud de divorcio por mutuo disenso..."
+);
+
+alert("Escrito copiado");
+}
+
+</script>
+
+</body>
+</html>
